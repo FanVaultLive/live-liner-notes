@@ -25,3 +25,6 @@ For publishing, either use the GitHub template and upload your customized source
 
 ## Resize an image
 Add `|small`, `|medium`, `|large`, or a numeric pixel width (1–2000) to the end of its Markdown image description, inside the square brackets. Example: `![My photo|300](images/photo.jpg)`. Small, medium and large mean 35%, 65% and 100% of the content width. Images stay proportional and never exceed the available width. The homepage cover keeps its responsive hero layout. Other Markdown readers may ignore the size suffix. Commit the edit; no Python command is needed on GitHub.
+
+## Homepage editing
+Edit `welcome.md` using ordinary Markdown links, bold, italics and multiple paragraphs. Keep the first heading as the title and first bold line as the subtitle. For the top audio player upload authorized audio into `music/` and use `[Audio](music/your-file.wav)` (MP3 also supported). The player has no download control, but publicly hosted audio is not download-proof. The sample, if present, is an original demonstration track, not an Andy Koh recording.

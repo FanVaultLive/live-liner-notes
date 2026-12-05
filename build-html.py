@@ -25,7 +25,7 @@ welcome=(p/'welcome.md').read_text(encoding='utf-8')
 title=welcome.splitlines()[0].lstrip('# ').strip()
 subtitle=next((s.strip('* ') for s in welcome.splitlines() if s.startswith('**')), '')
 cover=re.search(r'!\[[^\]]*\]\((images/[^)\n]+)\)',welcome)
-audio=re.search(r'\[Audio\]\((music/[^)\n]+\.wav)\)',welcome)
+audio=re.search(r'\[Audio\]\((music/[^)\n]+\.(?:wav|mp3|ogg|m4a))\)',welcome,re.I)
 def safe_file(match):
  if not match:return None
  f=(p/match[1]).resolve()
@@ -37,7 +37,7 @@ for f in sorted(p.rglob('*.md')):
  if any(x.startswith('.') or x=='_site' for x in f.relative_to(p).parts):continue
  rel=f.relative_to(p); dest=out/rel.with_suffix('.html'); dest.parent.mkdir(parents=True,exist_ok=True)
  source=f.read_text(encoding='utf-8')
- if f.name=='welcome.md':source=re.sub(r'(?m)^\[Audio\]\(.*\)\s*$', '', source)
+ if f.name=='welcome.md':source=re.sub(r'(?m)^\[(?:Audio|Audio label)\]\(.*\)\s*$', '', source)
  body=re.sub(r'href="([^":#]+)\.md"',r'href="\1.html"',size_images(md(source)))
  dest.write_text(shell(f.stem,'<article class="page">'+body+'</article>','../'*(len(rel.parts)-1)),encoding='utf-8')
  # Preserve source Markdown but do not add a visible audio download link.
@@ -45,15 +45,20 @@ for f in sorted(p.rglob('*.md')):
 for folder in ['images','music']:
  shutil.copytree(p/folder,out/folder,dirs_exist_ok=True)
 shutil.copy2(p/'style.css',out/'style.css')
-intro=next((s for s in welcome.splitlines()[1:] if s.strip() and not s.startswith(('#','*','!','[','-'))),'')
+# Render all introductory paragraphs with the same safe Markdown engine.
+intro_lines=welcome.splitlines()[1:]
+intro_lines=next((intro_lines[:i] for i,line in enumerate(intro_lines) if re.match(r'^#{2,6}\s',line)),intro_lines)
+intro_lines=[line for line in intro_lines if line.strip() != '**'+subtitle+'**' and not re.fullmatch(r'\s*!\[[^\]]*\]\(images/[^)]+\)\s*',line) and not re.match(r'^\s*\[(?:Audio|Audio label|JOIN DROP[^\]]*|Follow via RSS)\]\(',line)]
+intro_html=size_images(md('\n'.join(intro_lines)))
+intro_html=re.sub(r'href="([^":#]+)\.md"',r'href="\1.html"',intro_html)
 cover_path=safe_file(cover)
 audio_path=safe_file(audio)
-player='<audio controls controlsList="nodownload" preload="none" src="'+html.escape(audio_path,quote=True)+'"></audio>' if audio_path else '<p>Introductory audio coming soon.</p>'
+player='<audio controls controlsList="nodownload" preload="metadata" src="'+html.escape(audio_path,quote=True)+'"></audio>'+('<p class="notice">Original demonstration sample — not an Andy Koh recording.</p>' if audio_path.endswith('01-one-little-dot.mp3') else '') if audio_path else '<audio controls controlsList="nodownload" preload="none" aria-label="Introductory audio player"></audio><p class="notice">Introductory audio coming soon.</p>'
 drop=re.search(r'\[(JOIN DROP[^\]]*)\]\((https://[^)\s]+)\)',welcome)
 cta='<a class="button" href="'+html.escape(drop[2],quote=True)+'">'+html.escape(drop[1])+'</a>' if drop else '<p>JOIN DROP · Coming soon</p>'
 if drop and 'coming soon' in drop[1].lower():cta='<p><strong>'+html.escape(drop[1])+'</strong> · <a href="'+html.escape(drop[2],quote=True)+'">Visit FanVault Live</a></p>'
-hero='<section class="hero">'+('<img alt="Album artwork" src="'+html.escape(cover_path,quote=True)+'">' if cover_path else '')+'<div><div class="kicker">Live Liner Notes</div><h1>'+html.escape(title)+'</h1><p class="lead">'+html.escape(subtitle)+'</p><p>'+html.escape(intro)+'</p>'+player+cta+'<p><a href="feed.xml">Follow via RSS</a></p></div></section>'
-details=re.sub(r'(?m)^!\[.*\]\(.*\)\s*$|^\[Audio\]\(.*\)\s*$|^\[JOIN DROP.*\]\(.*\)\s*$|^\[Follow via RSS\]\(.*\)\s*$','',welcome)
+hero='<section class="hero">'+('<img alt="Album artwork" src="'+html.escape(cover_path,quote=True)+'">' if cover_path else '')+'<div><div class="kicker">Live Liner Notes</div><h1>'+html.escape(title)+'</h1><p class="lead">'+html.escape(subtitle)+'</p>'+intro_html+player+cta+'<p><a href="feed.xml">Follow via RSS</a></p></div></section>'
+details=re.sub(r'(?m)^!\[.*\]\(.*\)\s*$|^\[(?:Audio|Audio label)\]\(.*\)\s*$|^\[JOIN DROP.*\]\(.*\)\s*$|^\[Follow via RSS\]\(.*\)\s*$','',welcome)
 details=details.split('## ',1)
 tiles=''.join('<a class="tile" href="'+u+'.html"><h3>'+html.escape(t)+'</h3></a>' for t,u in nav)
 (out/'index.html').write_text(shell(title,hero+('<article class="page">'+size_images(md('## '+details[1]))+'</article>' if len(details)>1 else '')+'<nav class="tiles"><a class="tile" href="dirtree.html">DirTree</a><a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a><a class="tile" href="toolkit.html">Open Web Toolkit</a></nav><h2>Inside the album</h2><div class="tiles">'+tiles+'</div>'),encoding='utf-8')

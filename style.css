@@ -2,3 +2,5 @@
 
 /* Preserve proportions for images of every width. */
 .page img{height:auto;object-fit:contain}
+
+.hero .notice{margin-top:-12px}.hero audio{max-width:100%}
