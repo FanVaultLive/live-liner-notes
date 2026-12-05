@@ -8,10 +8,6 @@ Fans could also reply conversations that appeared in Backstage using comment, re
 
 For the muscians the process of posting to rss.chat is automated.  When a drop is made public (switched to LIVE status) where fans can join FanVault pushes the description and join link to rss.chat.  Like wise when parties in Backstage agree to publish recording of their event FanVault live creates a url and pushes a description and url for replay to rss.chat.
 
-<img width="600" height="700" alt="112026_04" src="https://github.com/user-attachments/assets/44edc756-3024-419b-a119-73f0021bbf21" />
-
-
-
 Here is an example of [RSS.chat API experiment](https://demo.rss.chat/?id=807) demonstrates a separate real publishing test.
 
 ## Follow the album
