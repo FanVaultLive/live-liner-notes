@@ -116,6 +116,8 @@ Supported pasted image formats include PNG, JPEG, WebP and GIF.
 
 ## 7. Add Your Own Music
 
+Unfortunately, github as far as I can understand is not conducive hosting audio files.  Links no problem but hosting audio files must be done using FanVault outside of Github.  We are working on a way for audio files in FanVault to be shared inside a streaming player.  Whereas not completeThe whole point of music fandom is to hear music.  FanVault handles that in game environment and a sound file could 
+
 Upload an authorized WAV or MP3 audio file into the `music/` folder of your repository.
 
 Add a line like this to `welcome.md`:
@@ -126,7 +128,7 @@ The filename must match your uploaded recording.
 
 The homepage audio player will automatically use the recording when your site is published.
 
-Audio is excluded from the downloadable ZIP by default. Although the online player has no visible download button, publicly hosted audio is not download-proof.
+Audio is excluded from the downloadable ZIP by default. For musicians that want to bundle sound files in their zip is done by request
 
 ## 8. Connect With Your Fans
 
