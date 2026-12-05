@@ -8,7 +8,7 @@ This is a template that can be download and edited as a standalone offline exper
 
 upcoming opportunities to connect with musicians using FanVault.Live 
 
-<img width="925" height="1380" alt="TLWsongnotes" src="https://github.com/user-attachments/assets/21de87ff-3da5-49d9-a307-eb3dbc84abca" />
+![TLWsongnotes](images/github-fb0dcc1095a9e5be58a573c77d0f8d0bb3f5e1cd4474195e00f56a5242c45591.jpg)
 
 ## Drop #1 — Taking the Long Way
 Completed.
