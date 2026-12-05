@@ -1,12 +1,12 @@
 # Credits & Provenance
 # Credits and provenance
 
-- Project: Dotland Experiment 003 — Digital Liner Notes
+- Project: Dotland Experiment 004 — Live Liner Notes
 - Publisher concept: FanVault.Live / Open Fandom
 - Prepared: 2026-12-04
 - Artist and album: fictional demonstration
 - Text: AI-assisted original demonstration material
-- Artwork: original programmatically drawn SVG illustrations
+- Artwork: original programmatically, artist
 - Audio: original synthesized instrumental sketches, generated for this bundle; not recordings of actual musicians
 - Backstage: fictional transcript, no real session or consent record
 
