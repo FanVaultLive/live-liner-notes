@@ -59,15 +59,17 @@ for e in collection:SubElement(body,'outline',text=e['title'],type='link',url=e[
 (out/'collection.opml').write_bytes(tostring(op,encoding='utf-8',xml_declaration=True))
 # Generate a public file index with relative paths and canonical URLs.
 def write_indexes(root, offline=False):
-    names=[f.relative_to(root).as_posix() for f in sorted(root.rglob('*')) if f.is_file() and not any(part.startswith('.') for part in f.relative_to(root).parts) and f.name not in ('dirtree.html','dirtree.json','provenance.json','smart-bundle.zip')]
+    names=[f.relative_to(root).as_posix() for f in sorted(root.rglob('*')) if f.is_file() and not any(part.startswith('.') for part in f.relative_to(root).parts) and f.name not in ('dirtree.html','dirtree.md','dirtree.json','provenance.json','smart-bundle.zip')]
     if offline:
         names=[n for n in names if not n.endswith('.py') and n != 'bundle-policy.json']
-    names += ['dirtree.html','dirtree.json','provenance.json']
+    names += ['dirtree.html','dirtree.md','dirtree.json','provenance.json']
     if not offline:names.append('smart-bundle.zip')
     entries=[{'path':n,'href':quote(n,safe='/'),'url':base+quote(n,safe='/')} for n in sorted(set(names))]
     (root/'dirtree.json').write_text(json.dumps({'title':title,'files':entries},indent=2),encoding='utf-8')
+    markdown='# DirTree — '+title+'\n\n'+''.join('- ['+e['path'].replace('[','\\[').replace(']','\\]')+']('+ (e['href'] if offline else e['url']) +')\n' for e in entries)
+    (root/'dirtree.md').write_text(markdown,encoding='utf-8')
     links=''.join('<li><a href="'+html.escape(e['href'],quote=True)+'">'+html.escape(e['path'])+'</a></li>' for e in entries)
-    (root/'dirtree.html').write_text(shell('DirTree','<article class="page"><h1>DirTree</h1><p>Open collection files directly.</p><ul>'+links+'</ul></article>'),encoding='utf-8')
+    (root/'dirtree.html').write_text(shell('DirTree','<article class="page"><h1>DirTree</h1><p>Open collection files directly. <a href="dirtree.md">Markdown DirTree for BonBon</a></p><ul>'+links+'</ul></article>'),encoding='utf-8')
 def write_manifest(root):
     records={f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(root.rglob('*')) if f.is_file() and f.name not in ('provenance.json','smart-bundle.zip')}
     data={'note':'File integrity only; not independent rights verification. Manifest and enclosing archive excluded.','files':records}
@@ -98,6 +100,6 @@ with tempfile.TemporaryDirectory() as tmp:
             if f.is_file():z.write(f,f.relative_to(offline).as_posix())
     with zipfile.ZipFile(out/'smart-bundle.zip') as z:
         assert z.testzip() is None
-        assert {'index.html','README.md','dirtree.json','toolkit.md','provenance.json','build-html.py','.github/workflows/publish.yml'} <= set(z.namelist())
+        assert {'index.html','README.md','dirtree.json','dirtree.md','toolkit.md','provenance.json','build-html.py','.github/workflows/publish.yml'} <= set(z.namelist())
 write_manifest(out)
 shutil.copy2(out/'provenance.json',p/'provenance.json')
