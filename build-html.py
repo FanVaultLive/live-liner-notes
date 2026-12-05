@@ -1,5 +1,6 @@
 from pathlib import Path
-import html, re, json, hashlib, shutil, os
+import html, re, json, hashlib, shutil, os, zipfile, tempfile
+from urllib.parse import quote
 import mistune
 from xml.etree.ElementTree import Element, SubElement, tostring
 p=Path(__file__).resolve().parent
@@ -18,7 +19,7 @@ def safe_file(match):
  return match[1] if f.is_relative_to(p) and f.is_file() else None
 def shell(t,b,prefix=''):
  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+html.escape(t)+'</title><link rel="stylesheet" href="'+prefix+'style.css"><link rel="alternate" type="application/rss+xml" href="'+prefix+'feed.xml"></head><body><header><a href="'+prefix+'index.html">Live Liner Notes</a></header><main class="wrap">'+b+'<footer>Open Fandom · <a href="'+prefix+'README.html">Make it yours</a> · <a href="'+prefix+'credits.html">Provenance</a></footer></main></body></html>'
-nav=[('The Music','track-list'),('Live Liner Notes','liner-notes'),('Meet the Artist','artist'),('Artwork Gallery','gallery'),('Collectible Cards','cards/index'),('Backstage','backstage/index'),('Follow & Respond','follow'),('Credits & Provenance','credits'),('Make It Yours','README')]
+nav=[('The Music','track-list'),('Live Liner Notes','liner-notes'),('Meet the Artist','artist'),('Artwork Gallery','gallery'),('Collectible Cards','cards/index'),('Backstage','backstage/index'),('Follow & Respond','follow'),('Credits & Provenance','credits'),('Make It Yours','README'),('Open Web Toolkit','toolkit')]
 for f in sorted(p.rglob('*.md')):
  if any(x.startswith('.') or x=='_site' for x in f.relative_to(p).parts):continue
  rel=f.relative_to(p); dest=out/rel.with_suffix('.html'); dest.parent.mkdir(parents=True,exist_ok=True)
@@ -42,7 +43,7 @@ hero='<section class="hero">'+('<img alt="Album artwork" src="'+html.escape(cove
 details=re.sub(r'(?m)^!\[.*\]\(.*\)\s*$|^\[Audio\]\(.*\)\s*$|^\[JOIN DROP.*\]\(.*\)\s*$|^\[Follow via RSS\]\(.*\)\s*$','',welcome)
 details=details.split('## ',1)
 tiles=''.join('<a class="tile" href="'+u+'.html"><h3>'+html.escape(t)+'</h3></a>' for t,u in nav)
-(out/'index.html').write_text(shell(title,hero+('<article class="page">'+md('## '+details[1])+'</article>' if len(details)>1 else '')+'<h2>Inside the album</h2><div class="tiles">'+tiles+'</div>'),encoding='utf-8')
+(out/'index.html').write_text(shell(title,hero+('<article class="page">'+md('## '+details[1])+'</article>' if len(details)>1 else '')+'<nav class="tiles"><a class="tile" href="dirtree.html">DirTree</a><a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a><a class="tile" href="toolkit.html">Open Web Toolkit</a></nav><h2>Inside the album</h2><div class="tiles">'+tiles+'</div>'),encoding='utf-8')
 repo=os.environ.get('GITHUB_REPOSITORY','FanVaultLive/live-liner-notes')
 owner,name=repo.split('/')
 base='https://'+owner.lower()+'.github.io/'+('' if name.lower()==owner.lower()+'.github.io' else name+'/')
@@ -56,5 +57,47 @@ collection=[{'title':t,'url':base+u+'.html','markdown':base+u+'.md'} for t,u in 
 op=Element('opml',version='2.0');SubElement(SubElement(op,'head'),'title').text=title;body=SubElement(op,'body')
 for e in collection:SubElement(body,'outline',text=e['title'],type='link',url=e['url'])
 (out/'collection.opml').write_bytes(tostring(op,encoding='utf-8',xml_declaration=True))
-manifest={'note':'File integrity only; not independent rights verification','files':{f.relative_to(out).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(out.rglob('*')) if f.is_file()}}
-for dest in [p/'provenance.json',out/'provenance.json']:dest.write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+# Generate a public file index with relative paths and canonical URLs.
+def write_indexes(root, offline=False):
+    names=[f.relative_to(root).as_posix() for f in sorted(root.rglob('*')) if f.is_file() and not any(part.startswith('.') for part in f.relative_to(root).parts) and f.name not in ('dirtree.html','dirtree.json','provenance.json','smart-bundle.zip')]
+    if offline:
+        names=[n for n in names if not n.endswith('.py') and n != 'bundle-policy.json']
+    names += ['dirtree.html','dirtree.json','provenance.json']
+    if not offline:names.append('smart-bundle.zip')
+    entries=[{'path':n,'href':quote(n,safe='/'),'url':base+quote(n,safe='/')} for n in sorted(set(names))]
+    (root/'dirtree.json').write_text(json.dumps({'title':title,'files':entries},indent=2),encoding='utf-8')
+    links=''.join('<li><a href="'+html.escape(e['href'],quote=True)+'">'+html.escape(e['path'])+'</a></li>' for e in entries)
+    (root/'dirtree.html').write_text(shell('DirTree','<article class="page"><h1>DirTree</h1><p>Open collection files directly.</p><ul>'+links+'</ul></article>'),encoding='utf-8')
+def write_manifest(root):
+    records={f.relative_to(root).as_posix():hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(root.rglob('*')) if f.is_file() and f.name not in ('provenance.json','smart-bundle.zip')}
+    data={'note':'File integrity only; not independent rights verification. Manifest and enclosing archive excluded.','files':records}
+    (root/'provenance.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
+write_indexes(out)
+policy=json.loads((p/'bundle-policy.json').read_text(encoding='utf-8'))
+with tempfile.TemporaryDirectory() as tmp:
+    offline=Path(tmp)/'bundle'
+    shutil.copytree(out,offline)
+    # Do not distribute recordings unless the publisher explicitly opts in.
+    if not policy.get('include_audio_in_zip',False):
+        for f in (offline/'music').rglob('*'):
+            if f.is_file() and f.suffix.lower() not in ('.md','.txt','.html'):
+                f.unlink()
+        home=(offline/'index.html').read_text(encoding='utf-8')
+        home=re.sub(r'<audio\b[^>]*>.*?</audio>', '<p>Audio is available on the published website when authorized.</p>',home,flags=re.S)
+        (offline/'index.html').write_text(home,encoding='utf-8')
+    # The extracted copy is already the bundle; no recursive ZIP link.
+    home=(offline/'index.html').read_text(encoding='utf-8').replace('<a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a>','<a class="tile" href="README.html">Make It Yours</a>')
+    (offline/'index.html').write_text(home,encoding='utf-8')
+    for name in ('build-html.py','localize-images.py','bundle-policy.json','.gitignore'):
+        shutil.copy2(p/name,offline/name)
+    shutil.copytree(p/'.github',offline/'.github')
+    write_indexes(offline,offline=True)
+    write_manifest(offline)
+    with zipfile.ZipFile(out/'smart-bundle.zip','w',zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(offline.rglob('*')):
+            if f.is_file():z.write(f,f.relative_to(offline).as_posix())
+    with zipfile.ZipFile(out/'smart-bundle.zip') as z:
+        assert z.testzip() is None
+        assert {'index.html','README.md','dirtree.json','toolkit.md','provenance.json','build-html.py','.github/workflows/publish.yml'} <= set(z.namelist())
+write_manifest(out)
+shutil.copy2(out/'provenance.json',p/'provenance.json')

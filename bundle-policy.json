@@ -1,0 +1,4 @@
+{
+  "include_audio_in_zip": false,
+  "note": "Audio may be publicly playable with the artist's permission, but copying it into a downloadable bundle requires explicit redistribution authorization. Set true only for audio authorized for redistribution. All bundled images and other assets must also be authorized by the publisher."
+}

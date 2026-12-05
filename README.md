@@ -12,3 +12,13 @@ Upload your own authorized WAV to music/ and set the Audio link in welcome.md. T
 Andy showcase content is not a grant of redistribution rights. The supplied recording is authorized for this demonstration according to the operator; independent rights verification has not been performed.
 
 [Welcome](welcome.md)
+
+## Download and enjoy offline
+On the published homepage, choose **Download Smart Bundle** (not GitHub's source ZIP). Extract the entire archive and double-click index.html. The finished pages, local images, Markdown and data files work without a connection. External services and media not authorized for offline redistribution require an Internet connection or are omitted.
+
+## Customize and publish your own edition
+Keep the extracted folder together. Edit Markdown using any text editor; Obsidian is optional. Replace the sample artwork, text, audio and links with your own authorized content. To rebuild locally, install Python 3.10+ and the renderer once (`python -m pip install mistune==3.1.3`), then run `python build-html.py`; open `_site/index.html`. No Internet is needed for the rebuild after installing the dependency if media are already local. Pasted GitHub attachment URLs require online localization via the workflow; local images should use relative paths.
+
+For publishing, either use the GitHub template and upload your customized source files, or create an empty repository and push the extracted folder with Git (including the hidden .github/workflows directory). Do not upload private files or credentials. Keep generated HTML if you want; the publisher rebuilds it from Markdown. Enable Pages → GitHub Actions, then run Publish Live Liner Notes once. Subsequent commits publish automatically. The downloaded archive is built automatically with each publication. Audio is excluded from the ZIP by default; change bundle-policy.json only if you have redistribution permission for all music files. The public website may still play authorized audio.
+
+[Open Web Toolkit](toolkit.md) · [DirTree](dirtree.html)

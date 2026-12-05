@@ -73,5 +73,5 @@ def process(note):
 
 if __name__ == '__main__':
     for note in sorted(ROOT.rglob('*.md')):
-        if not any(p.startswith('.') for p in note.relative_to(ROOT).parts):
+        if not any(p.startswith('.') or p == '_site' for p in note.relative_to(ROOT).parts):
             process(note)
