@@ -22,3 +22,6 @@ Keep the extracted folder together. Edit Markdown using any text editor; Obsidia
 For publishing, either use the GitHub template and upload your customized source files, or create an empty repository and push the extracted folder with Git (including the hidden .github/workflows directory). Do not upload private files or credentials. Keep generated HTML if you want; the publisher rebuilds it from Markdown. Enable Pages → GitHub Actions, then run Publish Live Liner Notes once. Subsequent commits publish automatically. The downloaded archive is built automatically with each publication. Audio is excluded from the ZIP by default; change bundle-policy.json only if you have redistribution permission for all music files. The public website may still play authorized audio.
 
 [Open Web Toolkit](toolkit.md) · [DirTree](dirtree.html)
+
+## Resize an image
+Add `|small`, `|medium`, `|large`, or a numeric pixel width (1–2000) to the end of its Markdown image description, inside the square brackets. Example: `![My photo|300](images/photo.jpg)`. Small, medium and large mean 35%, 65% and 100% of the content width. Images stay proportional and never exceed the available width. The homepage cover keeps its responsive hero layout. Other Markdown readers may ignore the size suffix. Commit the edit; no Python command is needed on GitHub.

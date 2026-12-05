@@ -8,6 +8,19 @@ out=p/'_site'
 if out.exists(): shutil.rmtree(out)
 out.mkdir()
 md=mistune.create_markdown(escape=True)
+def size_images(body):
+    def apply(match):
+        alt=match[2]
+        parsed=re.fullmatch(r'(.*?)\|(small|medium|large|[0-9]{1,4})',alt,flags=re.I)
+        if not parsed:return match.group()
+        label, size=parsed.groups()
+        size=size.lower()
+        widths={'small':'35%','medium':'65%','large':'100%'}
+        if size in widths:width=widths[size]
+        elif 1 <= int(size) <= 2000:width=str(int(size))+'px'
+        else:return match.group()
+        return '<img'+match[1]+'alt="'+label+'"'+match[3]+' style="width:'+width+';height:auto;max-width:100%;max-height:none"'+match[4]+'>'
+    return re.sub(r'<img(\s[^>]*?)alt="([^"]*)"([^>]*?)(\s*/?)>',apply,body)
 welcome=(p/'welcome.md').read_text(encoding='utf-8')
 title=welcome.splitlines()[0].lstrip('# ').strip()
 subtitle=next((s.strip('* ') for s in welcome.splitlines() if s.startswith('**')), '')
@@ -25,7 +38,7 @@ for f in sorted(p.rglob('*.md')):
  rel=f.relative_to(p); dest=out/rel.with_suffix('.html'); dest.parent.mkdir(parents=True,exist_ok=True)
  source=f.read_text(encoding='utf-8')
  if f.name=='welcome.md':source=re.sub(r'(?m)^\[Audio\]\(.*\)\s*$', '', source)
- body=re.sub(r'href="([^":#]+)\.md"',r'href="\1.html"',md(source))
+ body=re.sub(r'href="([^":#]+)\.md"',r'href="\1.html"',size_images(md(source)))
  dest.write_text(shell(f.stem,'<article class="page">'+body+'</article>','../'*(len(rel.parts)-1)),encoding='utf-8')
  # Preserve source Markdown but do not add a visible audio download link.
  shutil.copy2(f,out/rel)
@@ -43,7 +56,7 @@ hero='<section class="hero">'+('<img alt="Album artwork" src="'+html.escape(cove
 details=re.sub(r'(?m)^!\[.*\]\(.*\)\s*$|^\[Audio\]\(.*\)\s*$|^\[JOIN DROP.*\]\(.*\)\s*$|^\[Follow via RSS\]\(.*\)\s*$','',welcome)
 details=details.split('## ',1)
 tiles=''.join('<a class="tile" href="'+u+'.html"><h3>'+html.escape(t)+'</h3></a>' for t,u in nav)
-(out/'index.html').write_text(shell(title,hero+('<article class="page">'+md('## '+details[1])+'</article>' if len(details)>1 else '')+'<nav class="tiles"><a class="tile" href="dirtree.html">DirTree</a><a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a><a class="tile" href="toolkit.html">Open Web Toolkit</a></nav><h2>Inside the album</h2><div class="tiles">'+tiles+'</div>'),encoding='utf-8')
+(out/'index.html').write_text(shell(title,hero+('<article class="page">'+size_images(md('## '+details[1]))+'</article>' if len(details)>1 else '')+'<nav class="tiles"><a class="tile" href="dirtree.html">DirTree</a><a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a><a class="tile" href="toolkit.html">Open Web Toolkit</a></nav><h2>Inside the album</h2><div class="tiles">'+tiles+'</div>'),encoding='utf-8')
 repo=os.environ.get('GITHUB_REPOSITORY','FanVaultLive/live-liner-notes')
 owner,name=repo.split('/')
 base='https://'+owner.lower()+'.github.io/'+('' if name.lower()==owner.lower()+'.github.io' else name+'/')
