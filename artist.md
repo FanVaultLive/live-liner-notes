@@ -4,10 +4,7 @@ Andy Koh is the artist behind *Taking the Long Way*. Explore his music and follo
 
 This is a great place to talk about your background and the things you want your fans to know about.  You can include images by just copy and paste right into the .md editor and hit COMMIT CHANGES and github updates the page automatically.
 
-
-![TakinglongwayGOL|small](<img width="1536" height="1024" alt="Andy Koh FanVault Trading Cards" src="https://github.com/user-attachments/assets/60b0ba7a-2d25-46f6-a545-935ba5267e6b" />
-)
-
+<img width="1034" height="624" alt="Andy Koh FanVault Trading Cards" src="https://github.com/user-attachments/assets/1282dd1c-1553-4d3b-967b-3503f5ed1193" />
 
 
 
