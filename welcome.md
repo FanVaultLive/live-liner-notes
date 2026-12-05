@@ -8,14 +8,10 @@ This is a template that can be download and edited as a standalone offline exper
 
 upcoming opportunities to connect with musicians using FanVault.Live 
 
-![TLWsongnotes](images/github-fb0dcc1095a9e5be58a573c77d0f8d0bb3f5e1cd4474195e00f56a5242c45591.jpg)
+![TLWsongnotes|small](images/github-fb0dcc1095a9e5be58a573c77d0f8d0bb3f5e1cd4474195e00f56a5242c45591.jpg)
 
-## Drop #1 — Taking the Long Way
-Completed.
+## FanVault — Backstage
+Coming soon: Backstage connects FanVault's rewards system to a communication module where fans can connect directly to artist by live chat, voice or real-time video.  If all parties agree the encounter can be saved and shared via the open web using [RSS Chat](https:demo.rss.chat)
 
-## Drop #2 — Backstage
-Coming soon: Backstage meet-and-greet opportunities.
+[Visit FanVault.Live (https://fanvault.live/)
 
-[JOIN DROP — Coming Soon](https://fanvault.live/)
-
-[Follow via RSS](feed.xml)
