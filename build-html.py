@@ -61,7 +61,7 @@ hero='<section class="hero">'+('<img alt="Album artwork" src="'+html.escape(cove
 details=re.sub(r'(?m)^!\[.*\]\(.*\)\s*$|^\[(?:Audio|Audio label)\]\(.*\)\s*$|^\[JOIN DROP.*\]\(.*\)\s*$|^\[Follow via RSS\]\(.*\)\s*$','',welcome)
 details=details.split('## ',1)
 tiles=''.join('<a class="tile" href="'+u+'.html"><h3>'+html.escape(t)+'</h3></a>' for t,u in nav)
-(out/'index.html').write_text(shell(title,hero+('<article class="page">'+size_images(md('## '+details[1]))+'</article>' if len(details)>1 else '')+'<nav class="tiles"><a class="tile" href="dirtree.html">DirTree</a><a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a><a class="tile" href="toolkit.html">Open Web Toolkit</a></nav><h2>Inside the album</h2><div class="tiles">'+tiles+'</div>'),encoding='utf-8')
+(out/'index.html').write_text(shell(title,hero+('<article class="page">'+size_images(md('## '+details[1]))+'</article>' if len(details)>1 else '')+'<h2>Inside the album</h2><div class="tiles">'+tiles+'</div><h2>Open Web Tools</h2><nav class="tiles"><a class="tile" href="dirtree.html">DirTree</a><a class="tile" href="smart-bundle.zip" download>Download Smart Bundle</a><a class="tile" href="toolkit.html">Open Web Toolkit</a></nav>'),encoding='utf-8')
 repo=os.environ.get('GITHUB_REPOSITORY','FanVaultLive/live-liner-notes')
 owner,name=repo.split('/')
 base='https://'+owner.lower()+'.github.io/'+('' if name.lower()==owner.lower()+'.github.io' else name+'/')
