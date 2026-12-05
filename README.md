@@ -10,6 +10,9 @@ Inspired by a term used by Dave Winer in a podcast with Jeff Jarvis, a Smart Bun
 
 You can enjoy it offline, customize it or turn it into your own independently published website.
 
+THESE INSTRUCTIONS ARE FOR GUIDANCE AND ARE FOR DEMONSTRATION PURPOSES ONLY OF HOW THE SMART BUNDLE WOULD WORK.   
+TESTING PURPOSES ONLY,  YOU ARE FREE TO TRY.  ANY QUESTIONS EMAIL puckettbrian@gmail.com
+
 ## 1. Download and Enjoy
 
 - Visit the [Live Liner Notes website](https://fanvaultlive.github.io/live-liner-notes/).
