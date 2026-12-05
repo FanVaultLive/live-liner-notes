@@ -1,30 +1,242 @@
 # Live Liner Notes — Smart Bundle
-Featuring Andy Koh · Taking the Long Way
 
-# What is a 'smart bundle'
-This is based on a term or phrase used by Dave Winer in a podcast with Jeff Jarvis 
+**Your Music. Your Content. Your Website.**
 
-## Make it yours
-Use this template to create a repository. In Settings → Pages, select GitHub Actions as the source. Open Actions and run Publish Live Liner Notes once. Edit welcome.md and the other Markdown pages using GitHub's pencil editor. Paste your own images on their own lines and commit. The workflow stores supported images locally and publishes the site to your github address.
+Live Liner Notes is an experiment in Open Fandom — giving musicians new ways to share their music, stories, artwork and experiences while maintaining control of their own content.
 
-Upload your own authorized WAV to music/ and set the Audio link in welcome.md. The player has no visible download button, but public media is not download-proof. Set the JOIN DROP link when your drop opens. Replace all showcase content with your own authorized materials before publishing your own edition.
+## What is a Smart Bundle?
 
-Andy showcase content is not a grant of redistribution rights. The supplied recording is authorized for this demonstration according to the operator; independent rights verification has not been performed.
+Inspired by a term used by Dave Winer in a podcast with Jeff Jarvis, a Smart Bundle is a portable collection of content, media and publishing tools.
 
-[Welcome](welcome.md)
+You can enjoy it offline, customize it or turn it into your own independently published website.
 
-## Download and enjoy offline
-On the published homepage, choose **Download Smart Bundle** (not GitHub's source ZIP). Extract the entire archive and double-click index.html. The finished pages, local images, Markdown and data files work without a connection. External services and media not authorized for offline redistribution require an Internet connection or are omitted.
+## 1. Download and Enjoy
 
-## Customize and publish your own edition
-Keep the extracted folder together. Edit Markdown using any text editor; Obsidian is optional. Replace the sample artwork, text, audio and links with your own authorized content. To rebuild locally, install Python 3.10+ and the renderer once (`python -m pip install mistune==3.1.3`), then run `python build-html.py`; open `_site/index.html`. No Internet is needed for the rebuild after installing the dependency if media are already local. Pasted GitHub attachment URLs require online localization via the workflow; local images should use relative paths.
+- Visit the [Live Liner Notes website](https://fanvaultlive.github.io/live-liner-notes/).
+- Select **Download Smart Bundle** at the bottom of the homepage.
+- Extract the entire ZIP file into a folder on your computer.
+- Double-click `index.html` to open it in your browser.
 
-For publishing, either use the GitHub template and upload your customized source files, or create an empty repository and push the extracted folder with Git (including the hidden .github/workflows directory). Do not upload private files or credentials. Keep generated HTML if you want; the publisher rebuilds it from Markdown. Enable Pages → GitHub Actions, then run Publish Live Liner Notes once. Subsequent commits publish automatically. The downloaded archive is built automatically with each publication. Audio is excluded from the ZIP by default; change bundle-policy.json only if you have redistribution permission for all music files. The public website may still play authorized audio.
+No account, software installation or Internet connection is required to enjoy the included offline content. External links and online-only media require an Internet connection.
 
-[Open Web Toolkit](toolkit.md) · [DirTree](dirtree.html)
+## 2. Make It Yours
 
-## Resize an image
-Add `|small`, `|medium`, `|large`, or a numeric pixel width (1–2000) to the end of its Markdown image description, inside the square brackets. Example: `![My photo|300](images/photo.jpg)`. Small, medium and large mean 35%, 65% and 100% of the content width. Images stay proportional and never exceed the available width. The homepage cover keeps its responsive hero layout. Other Markdown readers may ignore the size suffix. Commit the edit; no Python command is needed on GitHub.
+Want your own Live Liner Notes website? GitHub provides the tools to edit, manage and publish your content.
 
-## Homepage editing
-Edit `welcome.md` using ordinary Markdown links, bold, italics and multiple paragraphs. Keep the first heading as the title and first bold line as the subtitle. For the top audio player upload authorized audio into `music/` and use `[Audio](music/your-file.wav)` (MP3 also supported). The player has no download control, but publicly hosted audio is not download-proof. The sample, if present, is an original demonstration track, not an Andy Koh recording.
+- Create a free [GitHub account](https://github.com/) if you don't already have one.
+- Open the [Live Liner Notes template](https://github.com/FanVaultLive/live-liner-notes).
+- Click **Use this template** and create your own repository.
+- Open your repository's **Settings → Pages**.
+- Select **GitHub Actions** as the publishing source.
+- Open **Actions**, select **Publish Live Liner Notes** and click **Run workflow**.
+
+Once publishing succeeds, GitHub Pages will provide your website address.
+
+This is a one-time setup. Future edits to your main branch automatically trigger publishing.
+
+## 3. Edit, Copy, Paste and Publish
+
+You don't need to know HTML or write computer code to update your website.
+
+1. Open your GitHub repository.
+2. Select the Markdown (.md) file you want to edit.
+3. Click the pencil icon.
+4. Add or change your text.
+5. Copy an image or take a screenshot.
+6. Place your cursor on a new, empty line and paste the image using Ctrl+V (Windows) or Command+V (Mac).
+7. GitHub uploads the image and inserts its reference into your document.
+8. Click **Commit changes**.
+
+That's it!
+
+The Smart Bundle publishing system automatically:
+
+- Processes supported pasted images.
+- Converts Markdown into HTML.
+- Updates your website.
+- Generates a new downloadable Smart Bundle ZIP.
+- Updates your DirTree and provenance manifest.
+
+Copies of supported pasted images are included in the published website and ZIP bundle.
+
+Your website and download addresses remain the same as you update your content.
+
+**Edit. Commit. Publish. Share.**
+
+## 4. What Can You Edit?
+
+All the main content is stored in simple Markdown files.
+
+| File | Content |
+|---|---|
+| welcome.md | Homepage and introduction |
+| track-list.md | Music and album tracks |
+| liner-notes.md | Stories behind the music |
+| artist.md | Meet the artist |
+| gallery.md | Photographs and artwork |
+| cards/index.md | Collectible cards |
+| backstage/index.md | Backstage experiences |
+| follow.md | Follow, subscribe and respond |
+| credits.md | Credits and provenance |
+| toolkit.md | Open Web Toolkit |
+| README.md | This instruction guide |
+
+Replace the example content with your own music, photographs, stories and links.
+
+## 5. Simple Markdown Formatting
+
+Markdown is an easy way to format text without writing HTML.
+
+- Headings: Begin a line with `#` or `##`
+- Bold: `**Your text**`
+- Italics: `*Your text*`
+- Links: `[My Website](https://example.com)`
+- Images: `![My Photo](images/photo.jpg)`
+
+On the homepage, keep the first heading as your title and the first bold line as your subtitle.
+
+You can learn more at [CommonMark's Markdown Quick Reference](https://commonmark.org/help/).
+
+## 6. Resize Your Images
+
+You can control image sizes by adding a size instruction to the Markdown image description.
+
+Examples:
+
+- `![My Photo|small](images/photo.jpg)`
+- `![My Photo|medium](images/photo.jpg)`
+- `![My Photo|large](images/photo.jpg)`
+- `![My Photo|300](images/photo.jpg)`
+
+Small, medium and large represent 35%, 65% and 100% of the available content width. You can also specify a pixel width from 1 to 2000.
+
+Images retain their original proportions. The homepage cover artwork automatically adjusts to the screen.
+
+Supported pasted image formats include PNG, JPEG, WebP and GIF.
+
+## 7. Add Your Own Music
+
+Upload an authorized WAV or MP3 audio file into the `music/` folder of your repository.
+
+Add a line like this to `welcome.md`:
+
+`[Audio](music/my-song.wav)`
+
+The filename must match your uploaded recording.
+
+The homepage audio player will automatically use the recording when your site is published.
+
+Audio is excluded from the downloadable ZIP by default. Although the online player has no visible download button, publicly hosted audio is not download-proof.
+
+## 8. Connect With Your Fans
+
+Live Liner Notes can operate independently or connect to FanVault.Live.
+
+- Promote your music and upcoming releases.
+- Share photographs, stories and album artwork.
+- Distribute collectible cards and memorabilia.
+- Invite fans to participate in FanVault Drops.
+- Share approved artist-to-fan experiences.
+- Connect fans through open-web publishing and conversation tools.
+
+When your FanVault Drop is available, add your JOIN DROP link to `welcome.md`:
+
+`[JOIN DROP](https://your-drop-address)`
+
+Replace the example address with your actual Drop URL.
+
+[FanVault.Live — Make Your Drop Real](https://fanvault.live/)
+
+## 9. Explore the Open Web
+
+The Smart Bundle includes tools and open formats that make your content portable and accessible.
+
+- **Markdown** — simple, editable content.
+- **HTML** — browser-friendly presentation.
+- **DirTree** — a directory of your published files.
+- **JSON** — structured data for applications and AI agents.
+- **RSS** — open-web subscriptions and distribution.
+- **OPML** — portable collections and outlines.
+- **Provenance** — digital fingerprints for verifying file integrity.
+- **ZIP** — portable, downloadable editions of your content.
+
+Visit the [Open Web Toolkit](toolkit.md) to explore additional editors, publishing resources and open-web tools.
+
+## 10. Your Content, Your Responsibility
+
+Only publish photographs, recordings, artwork and other materials that you have permission to distribute.
+
+The example artist content is provided for demonstration purposes and does not grant redistribution rights.
+
+Never include private credentials, confidential information or private artist-to-fan conversations without appropriate permission.
+
+The provenance manifest verifies file integrity. It does not establish authorship, copyright or ownership of a collectible.
+
+---
+
+# Advanced Users
+
+The following information is optional. You do not need to understand these technical details to edit and publish through GitHub.
+
+## Local Editing
+
+You can edit Markdown files using:
+
+- [Obsidian](https://obsidian.md/)
+- [Notepad++](https://notepad-plus-plus.org/)
+- Any plain text editor
+- GitHub's built-in Markdown editor
+
+Keep your extracted Smart Bundle folder structure intact. Use relative file paths for local images and media.
+
+## Rebuild Your Website Locally
+
+To regenerate HTML on your own computer, install Python 3.10 or later and the Markdown rendering dependency:
+
+`python -m pip install mistune==3.1.3`
+
+Then run:
+
+`python build-html.py`
+
+Open `_site/index.html` to view the regenerated website.
+
+An Internet connection is not required for rebuilding after the dependency is installed, provided all media are stored locally.
+
+GitHub attachment images require online localization. The automated GitHub publishing workflow handles this for supported public attachment URLs.
+
+## Publish From an Extracted ZIP
+
+Instead of using the GitHub template, you can create an empty repository and upload or push your customized bundle using Git.
+
+Retain the publishing scripts and hidden `.github/workflows` directory.
+
+Enable GitHub Pages with GitHub Actions as the source, then run **Publish Live Liner Notes**.
+
+Future commits to the main branch automatically regenerate the website and downloadable Smart Bundle.
+
+## Audio Distribution Policy
+
+The `bundle-policy.json` file controls whether audio recordings are included in the downloadable ZIP.
+
+The default setting excludes audio.
+
+Only enable audio inclusion when you have permission to redistribute all included recordings.
+
+## Provenance and Integrity
+
+The publishing engine generates a `provenance.json` manifest containing SHA-256 digital fingerprints of packaged files.
+
+These fingerprints can be used to verify file integrity against a trusted manifest.
+
+## Publishing Architecture
+
+The Smart Bundle uses Markdown, HTML, CSS, Python, Mistune and GitHub Actions. It does not require a dedicated application server or database.
+
+The content remains portable and independent of the publishing engine.
+
+---
+
+**Open Fandom. Grow Your Own Web. Make Your Drop Real.**
+
+[FanVault.Live](https://fanvault.live/) · [Open Web Toolkit](toolkit.md) · [Live Liner Notes Template](https://github.com/FanVaultLive/live-liner-notes)
